@@ -1,0 +1,66 @@
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+### Health Check
+GET {{baseUrl}}/
+
+### Get all users
+GET {{baseUrl}}/users
+
+### Get user by ID
+GET {{baseUrl}}/users/1
+
+### Create new user
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+
+{
+  "name": "johndoe",
+  "email": "john@exa1secure123mple.com",
+  "password": "123456"
+}
+
+### Update user
+
+PATCH {{baseUrl}}/users/1
+Content-Type: {{contentType}}
+
+{
+  "email": "updated@example.com"
+}
+
+### Delete user
+DELETE {{baseUrl}}/users/1
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "name": "johndoe",
+  "password": "secure123"
+}
+
+
+
+### Example with variables
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "john@exa1secure123mple.com",
+  "password": "123456"
+}
+
+### Use the token from login
+@authToken = {{login.response.body.token}}
+GET {{baseUrl}}/profile
+Authorization: Bearer {{authToken}}
+
+
+### Refresh
+@refreshToken = {{login.response.body.refreshToken}}
+POST {{baseUrl}}/auth/refresh
+Content-Type: {{contentType}}
+Authorization: Bearer {{refreshToken}}
